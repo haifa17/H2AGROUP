@@ -784,14 +784,20 @@ export function FeatureCard({
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
+        if (entry.intersectionRatio >= 0.2) setIsVisible(true);
+        // SVG <animate> keeps the main thread busy even off screen, so run it only while visible.
+        const visual = card.querySelector("svg");
+        if (entry.isIntersecting) visual?.unpauseAnimations();
+        else visual?.pauseAnimations();
       },
-      { threshold: 0.2 },
+      { threshold: [0, 0.2] },
     );
 
-    if (cardRef.current) observer.observe(cardRef.current);
+    observer.observe(card);
     return () => observer.disconnect();
   }, []);
 

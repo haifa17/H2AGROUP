@@ -1,0 +1,86 @@
+.candidature-page{padding-top:80px;background:#fff;color:#102c49}
+.candidature-hero{height:500px;background:#051f49 url('/internship-application-banner.jpg') center/cover no-repeat;color:#fff}
+.candidature-hero-inner{max-width:1180px;height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:45px 0}
+.candidature-eyebrow{position:relative;width:max-content;max-width:100%;font-size:26px;color:#88cbed;margin-bottom:36px}
+.candidature-eyebrow:after{content:'';position:absolute;left:0;bottom:-9px;width:135px;height:3px;background:#88cbed}
+.candidature-hero h1{max-width:550px;font-size:56px;line-height:1.18;font-weight:750;letter-spacing:-.035em;text-transform:uppercase}
+.candidature-hero h1 span{color:#88cbed}
+.candidature-intro{max-width:560px;font-size:19px;line-height:1.6;margin-top:28px}
+.h2a-internships{--application-blue:#005ca9;--application-muted:#627b93;color:#102c49;background:#fff}
+.h2a-internships .application-body{max-width:1248px;padding:58px 30px 65px;margin:auto}
+.h2a-internships .application-form{min-width:0;scroll-margin-top:110px}
+.h2a-internships .application-form-heading{text-align:center;margin-bottom:36px}
+.h2a-internships .application-form-heading h2{font-size:38px;font-weight:550;letter-spacing:-.025em;margin:22px 0 12px}
+.h2a-internships .application-form-heading>p{font-size:11px;color:var(--application-muted)}
+.h2a-internships .application-form-heading>.application-form-eyebrow{display:block;color:#102c49;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.h2a-internships .application-required{color:#6d41d8}
+.h2a-internships fieldset{min-width:0;border:1px solid var(--application-blue);border-radius:11px;background:white;margin:0 0 25px;padding:29px 30px}
+.h2a-internships fieldset:disabled{opacity:.6}
+.h2a-internships legend{float:left;display:block;width:100%;font-size:18px;font-weight:600;letter-spacing:-.015em;text-decoration:underline;text-underline-offset:4px;margin-bottom:23px;color:#101d2e}
+.h2a-internships legend+*{clear:both}
+.h2a-internships .application-step{display:none}
+.h2a-internships .application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:100px;row-gap:18px;max-width:960px}
+.h2a-internships .application-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.h2a-internships .application-full{grid-column:1/-1;max-width:430px}
+.h2a-internships .application-field label,.h2a-internships .application-label-row label{font-size:12px;font-weight:400;line-height:1.5}
+.h2a-internships .application-optional{font-size:10px;font-weight:400;color:var(--application-muted);margin-left:4px}
+.h2a-internships .application-field input,.h2a-internships .application-field select,.h2a-internships .application-field textarea{box-sizing:border-box;width:100%;min-width:0;background:white;border:1px solid var(--application-blue);border-radius:24px;padding:9px 14px;color:#102c49;font:inherit;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.h2a-internships .application-field input{height:37px}
+.h2a-internships .application-field input::placeholder,.h2a-internships .application-field textarea::placeholder{color:#71859b}
+.h2a-internships .application-field input:focus,.h2a-internships .application-field select:focus,.h2a-internships .application-field textarea:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px #1d4ed810}
+.h2a-internships .application-field textarea{resize:vertical;min-height:140px;line-height:1.8;border-radius:20px;padding:14px 16px}
+.h2a-internships .application-select{position:relative}
+.h2a-internships .application-select select{appearance:none;padding-right:35px;height:37px}
+.h2a-internships .application-select select:invalid{color:#71859b}
+.h2a-internships .application-select option{background:white;color:#102c49}
+.h2a-internships .application-select>svg{position:absolute;right:13px;top:10px;pointer-events:none;color:var(--application-blue)}
+.h2a-internships .application-document-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;padding:8px 20px 0}
+.h2a-internships .application-documents{display:grid;gap:20px;max-width:360px}
+.h2a-internships .application-section-intro{font-size:17px;line-height:1.6;max-width:280px;padding-top:30px}
+.h2a-internships .application-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:18px;margin-bottom:7px}
+.h2a-internships .application-upload{position:relative;display:flex;align-items:center;gap:12px;min-height:59px;padding:12px 18px;border:2px solid var(--application-blue);border-radius:9px;background:white;transition:border-color .2s,background .2s}
+.h2a-internships .application-upload:hover,.h2a-internships .application-upload.is-dragging,.h2a-internships .application-upload:focus-within{border-color:#1d4ed8;background:#f4f8ff}
+.h2a-internships .application-upload:focus-within{outline:2px solid #1d4ed8;outline-offset:3px}
+.h2a-internships .application-upload.has-file{border-color:#18865b;background:#f5fcf8}
+.h2a-internships .application-upload.has-error{border-color:#b52e24}
+.h2a-internships .application-upload>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.h2a-internships .application-upload-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:30px;height:30px;color:var(--application-blue)}
+.h2a-internships .application-upload-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.h2a-internships .application-upload-copy strong{font-size:13px;font-weight:600}
+.h2a-internships .application-upload-copy>span{font-size:10px;color:var(--application-muted)}
+.h2a-internships .application-upload-copy>.application-browse{display:none}
+.h2a-internships .application-filename{overflow-wrap:anywhere}
+.h2a-internships .application-file-check{color:#18865b;flex-shrink:0;margin-left:auto}
+.h2a-internships .application-file-help{font-size:11px;color:#536e87;line-height:1.6;margin-top:9px}
+.h2a-internships .application-remove{padding:3px;color:#627b93;cursor:pointer}
+.h2a-internships .application-remove:hover{color:#b52e24;background:#102c4908}
+.h2a-internships .application-field-error{font-size:12px;color:#b52e24;line-height:1.5;margin-top:8px}
+.h2a-internships .application-character-count{font-size:10px;color:var(--application-muted);text-align:right}
+.h2a-internships .application-honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.h2a-internships .application-consent{display:flex;align-items:flex-start;gap:11px;margin:26px 12px 0}
+.h2a-internships .application-consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--application-blue);cursor:pointer}
+.h2a-internships .application-consent label{font-size:11px;line-height:1.8;cursor:pointer}
+.h2a-internships .application-privacy{font-size:10px;line-height:1.8;color:var(--application-muted);margin:10px 12px 0 41px}
+.h2a-internships .application-privacy summary{cursor:pointer;color:var(--application-blue);text-decoration:underline;text-underline-offset:3px}
+.h2a-internships .application-privacy p{margin-top:10px;padding:14px;background:#f4f8fc;border-radius:6px}
+.h2a-internships .application-privacy a{text-decoration:underline}
+.h2a-internships .application-submit-row{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:17px;margin-top:26px}
+.h2a-internships .application-submit-row>p{display:flex;align-items:center;gap:7px;color:var(--application-muted);font-size:10px;line-height:1.6}
+.h2a-internships .application-submit-row>p>svg{flex-shrink:0}
+.h2a-internships .application-submit{display:flex;align-items:center;justify-content:center;gap:14px;min-height:47px;border-radius:18px;background:var(--application-blue);color:white;padding:13px 24px;font-size:13px;font-weight:650;white-space:nowrap;cursor:pointer;transition:background .2s,transform .2s}
+.h2a-internships .application-submit:hover{background:#074e89;transform:translateY(-1px)}
+.h2a-internships .application-submit:focus-visible{outline:2px solid #1d4ed8;outline-offset:4px}
+.h2a-internships .application-submit:disabled{opacity:.5;cursor:wait;transform:none}
+.h2a-internships .application-notice{display:flex;align-items:flex-start;gap:9px;padding:12px 16px;margin-bottom:25px;border:1px solid #bd8b2540;border-radius:7px;color:#86671f;background:#fffbef;font-size:11px;line-height:1.7}
+.h2a-internships .application-notice svg{flex-shrink:0;margin-top:2px}
+.h2a-internships .application-notice-error{border-color:#b52e2440;color:#a33026;background:#fff7f5}
+.h2a-internships .application-notice a{text-decoration:underline}
+.h2a-internships .application-feedback{display:flex;gap:12px;border:1px solid;border-radius:7px;padding:17px;margin-top:24px;font-size:13px;line-height:1.8;outline-offset:3px}
+.h2a-internships .application-feedback>span{flex-shrink:0;margin-top:2px}
+.h2a-internships .application-feedback.success{color:#176846;background:#f1faf5;border-color:#18865b40}
+.h2a-internships .application-feedback.error{color:#a33026;background:#fff7f5;border-color:#b52e2440}
+.h2a-internships .application-feedback small{display:block;font-size:10px;overflow-wrap:anywhere;margin-top:8px}
+@media(max-width:1240px){.candidature-hero-inner{padding-left:40px;padding-right:40px}.h2a-internships .application-grid{column-gap:60px}.h2a-internships .application-full{max-width:calc((100% - 60px)/2)}}
+@media(max-width:767px){.candidature-hero{height:440px;background-position:35% center}.candidature-hero-inner{padding:40px 24px;background:linear-gradient(90deg,#052653cf,#05265320)}.candidature-eyebrow{font-size:20px;margin-bottom:28px}.candidature-hero h1{font-size:43px}.candidature-intro{font-size:15px;max-width:370px}.h2a-internships .application-body{padding:40px 22px 45px}.h2a-internships fieldset{padding:24px 21px}.h2a-internships .application-grid{column-gap:25px}.h2a-internships .application-full{grid-column:auto;max-width:none}.h2a-internships .application-document-layout{grid-template-columns:1fr;gap:20px;padding:0}.h2a-internships .application-documents{max-width:none}.h2a-internships .application-section-intro{font-size:14px;padding-top:0;max-width:none}.h2a-internships .application-form-heading h2{font-size:33px}.h2a-internships legend{font-size:17px}}
+@media(max-width:480px){.candidature-hero{height:420px}.candidature-hero h1{font-size:38px}.candidature-intro br{display:none}.h2a-internships .application-body{padding-left:16px;padding-right:16px}.h2a-internships fieldset{padding:23px 17px}.h2a-internships .application-grid{grid-template-columns:minmax(0,1fr)}.h2a-internships .application-consent{margin-left:0;margin-right:0}.h2a-internships .application-privacy{margin-left:29px;margin-right:0}.h2a-internships .application-upload{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.h2a-internships *{transition:none!important;animation:none!important}}

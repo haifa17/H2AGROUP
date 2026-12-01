@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { name: "Features", href: "#features" },
@@ -12,11 +13,13 @@ const navLinks = [
   { name: "What we build", href: "#integrations" },
   { name: "Security", href: "#security" },
   { name: "Vision & RoadMap", href: "#roadmap" },
-  { name: "Team", href: "#team" },
-  { name: "Contact", href: "#contact" },
+  { name: "Our Ventures", href: "#ventures" },
+  { name: "Internships", href: "/candidature" },
 ];
 
-export function Navigation() {
+export function Navigation({ solid = false }: { solid?: boolean }) {
+  const pathname = usePathname();
+  const homeHref = (href: string) => pathname !== "/" && href.startsWith("#") ? `/${href}` : href;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -30,7 +33,7 @@ export function Navigation() {
 
   return (
     <header
-      className={`fixed  z-50 transition-all duration-500 ${
+      className={`fixed z-50 transition-all duration-500 ${solid && !isScrolled ? "bg-white" : ""} ${
         isScrolled ? "top-4  left-4 right-4" : "top-0 left-0 right-0"
       }`}
     >
@@ -38,7 +41,7 @@ export function Navigation() {
         className={`mx-auto transition-all duration-500 ${
           isScrolled || isMobileMenuOpen
             ? "bg-stone-800 text-white  backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
-            : "bg-transparent  max-w-[1400px]"
+            : `${solid ? "bg-white" : "bg-transparent"} max-w-[1400px]`
         }`}
       >
         <div
@@ -47,7 +50,7 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <Link href="#" className="flex items-center gap-2 group">
+          <Link href={pathname === "/" ? "#" : "/"} className="flex items-center gap-2 group">
             <span
               className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}
             >
@@ -61,11 +64,11 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-12">
+          <div className="hidden xl:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
-                href={link.href}
+                href={homeHref(link.href)}
                 className={`text-sm transition-colors duration-300 relative group ${isScrolled ? "text-white hover:font-semibold" : "text-foreground/70 hover:text-foreground"}`}
               >
                 {link.name}
@@ -77,8 +80,8 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link href="#contact" passHref>
+          <div className="hidden xl:flex items-center gap-4">
+            <Link href={homeHref("#contact")} passHref>
               <Button
                 size="sm"
                 className={`bg-blue-700 cursor-pointer hover:bg-foreground/90 text-background rounded-full transition-all duration-500 ${isScrolled ? "px-4 h-8 text-xs" : "px-6"}`}
@@ -91,7 +94,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2"
+            className="xl:hidden p-2"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
@@ -105,7 +108,7 @@ export function Navigation() {
 
       {/* Mobile Menu - Full Screen Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
+        className={`xl:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
           isMobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -118,7 +121,7 @@ export function Navigation() {
             {navLinks.map((link, i) => (
               <a
                 key={link.name}
-                href={link.href}
+                href={homeHref(link.href)}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-2xl font-display text-foreground hover:text-muted-foreground transition-all duration-500 ${
                   isMobileMenuOpen
@@ -143,7 +146,7 @@ export function Navigation() {
             }`}
             style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
           >
-            <Link href="#contact" passHref>
+            <Link href={homeHref("#contact")} passHref>
               <Button
                 size="sm"
                 className={`bg-blue-700 cursor-pointer hover:bg-foreground/90 text-background rounded-full w-52 transition-all duration-500 rounded-full h-14`}

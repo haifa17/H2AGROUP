@@ -30,11 +30,12 @@ const contactLinks = [
 ];
 const socialLinks = [
   { name: "LinkedIn", href: "https://www.linkedin.com/company/h2a-group-tn/" },
-  { name: "Twitter", href: "" },
-  { name: "Facebook", href: "#" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61594616132908" },
+  { name: "Instagram", href: "https://www.instagram.com/h2a.group/" },
 ];
 
-export function FooterSection() {
+export function FooterSection({ homeLinks = false }: { homeLinks?: boolean }) {
+  const footerHref = (href: string) => homeLinks && href.startsWith("#") ? `/${href}` : href;
   return (
     <footer className="relative border-t border-foreground/10">
       {/* Animated wave background */}
@@ -48,7 +49,7 @@ export function FooterSection() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <Link href="#" className="inline-flex items-center gap-2 mb-6">
+              <Link href={homeLinks ? "/" : "#"} className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-display">H2A</span>
                 <span className="text-xs text-muted-foreground font-mono">
                   Group
@@ -69,7 +70,7 @@ export function FooterSection() {
                   {links.map((link) => (
                     <li key={link.name}>
                       <Link
-                        href={link.href}
+                        href={footerHref(link.href)}
                         className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
                       >
                         {link.name}
@@ -106,7 +107,7 @@ export function FooterSection() {
           {socialLinks.map((link) => (
             <Link
               key={link.name}
-              href={link.href}
+              href={footerHref(link.href)}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 group"
             >
               {link.name}
